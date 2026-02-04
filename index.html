@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For TANU ❤️</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+  transition: background 1s;
+}
+
+/* Flying Emojis */
+.flying-emojis{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.emoji-fly{
+  position:absolute;
+  bottom:-20px;
+  font-size:24px;
+  animation:fly 6s linear infinite;
+}
+@keyframes fly{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  display:none;
+  text-align:center;
+  width:90%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  z-index:1;
+  transition: all 0.5s;
+}
+.page.active{display:block;}
+
+h1{margin-bottom:12px;}
+p{margin-bottom:15px;}
+
+.name{
+  font-size:22px;
+  font-weight:bold;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+  position: relative;
+  z-index:2; /* ensure buttons stay on top */
+}
+
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;}
+
+.buttons{position:relative;height:120px;}
+
+/* GIF Styling */
+.gif{
+  width:150px;
+  height:150px;
+  border-radius:12px;
+  border:2px solid white;
+  margin:10px auto;
+}
+
+/* Emoji pulse */
+.emoji{
+  font-size:38px;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+/* ZOOM OVERLAY */
+.zoom-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.zoom-overlay img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(255,255,255,0.4);
+}
+.zoom-overlay span{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* Confetti */
+.confetti-piece{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:yellow;
+  top:0;
+  left:0;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0.8;
+  animation:confetti-fall 3s linear forwards;
+}
+@keyframes confetti-fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="flying-emojis" id="emojis"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="emoji">❤️</div>
+  <div class="name">TANU ❤️</div>
+  <h1>Will You Be My Valentine?</h1>
+  <p>You make my heart skip a beat 💕</p>
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 💔</button>
+  </div>
+  <img class="gif" src="https://media.giphy.com/media/3o6ZsYiLhhx1gEONH6/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="emoji">💖</div>
+  <h1>Yay TANU 😘</h1>
+  <p>I knew you couldn’t resist me 😉</p>
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="emoji">🥰</div>
+  <h1>Our Moments Together 📸</h1>
+  <p>Every moment with you is pure magic ✨</p>
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="emoji">💘</div>
+  <h1>Why I Choose You</h1>
+  <p>💖 You make me laugh</p>
+  <p>💖 I feel complete with you</p>
+  <p>💖 You are my forever 😘</p>
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="emoji">💞</div>
+  <h1>You’re Special 😍</h1>
+  <p>My heart is all yours, Tanu ❤️</p>
+  <img class="gif" src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif">
+  <button onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="emoji">💝</div>
+  <h1>Heyy TANU ❤️</h1>
+  <p>Happy Valentine’s Day 😘 I LOVE YOU ❤️</p>
+  <img class="gif" src="https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif">
+</div>
+
+<script>
+/* flying emojis */
+const emojis=document.getElementById("emojis");
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="emoji-fly";
+  const list=['❤️','💖','💘','💞','🥰','💝','💗'];
+  e.innerHTML=list[Math.floor(Math.random()*list.length)];
+  e.style.left=Math.random()*100+"vw";
+  emojis.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+},400);
+
+/* Pages & background colors */
+const pages=[
+  {bg:'#ff4d6d', emoji:'❤️'},
+  {bg:'#ff8fa3', emoji:'💖'},
+  {bg:'#ffb6c1', emoji:'🥰'},
+  {bg:'#ff6f91', emoji:'💘'},
+  {bg:'#ff9f1c', emoji:'💞'},
+  {bg:'#ff3c4e', emoji:'💝'},
+];
+
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+  document.body.style.background = pages[n-1].bg;
+
+  // Confetti on last page
+  if(n===6) spawnConfetti();
+}
+
+/* NO button moves & shrinks, YES grows */
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+noBtn.addEventListener("click",()=>{
+  let ns=parseFloat(noBtn.dataset.s||1)*0.85;
+  let ys=parseFloat(yesBtn.dataset.s||1)*1.15;
+  noBtn.dataset.s=ns;
+  yesBtn.dataset.s=ys;
+  noBtn.style.transform=`scale(${ns})`;
+  yesBtn.style.transform=`scale(${ys})`;
+  noBtn.style.position='absolute';
+  noBtn.style.left=Math.random()*120+"px";
+  noBtn.style.top=Math.random()*60+"px";
+});
+
+/* Confetti */
+function spawnConfetti(){
+  for(let i=0;i<100;i++){
+    const c=document.createElement("div");
+    c.className='confetti-piece';
+    c.style.background=['#ff0','#f0f','#0ff','#0f0','#fff'][Math.floor(Math.random()*5)];
+    c.style.left=Math.random()*window.innerWidth+'px';
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+</body>
+</html>
